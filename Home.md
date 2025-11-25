@@ -1,19 +1,33 @@
 # Troubleshooting  DNS
-[Auteur(s) : Oumou Fofana
+Auteur(s) : Oumou Fofana
 
 Date : 25 novembre 2025
 
-Usage des IAGs :aucune]
+Usage des IAGs : Aucun
 
 
-[1. Bug Report
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+# 1. Bug Report
+Le directeur signale des difficultés d’accès à Internet et aux services internes de l’entreprise.
 
-Il doit donc contenir les informations suivantes :
+Description du système
 
-Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
-Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
+Le bug s’est produit sur la simulation réseau GNS3 de la situation 1 fournie.
+
+J’ai lancé GNS3 et démarré la VM, en vérifiant qu’elle avait bien accès à Internet.
+
+J’ai démarré les deux postes clients et les deux serveurs.
+
+Sur le serveur DHCP sous Linux, j’ai exécuté la commande :dhcpd -d
+
+Sur le résolveur DNS, j’ai exécuté : named -g
+
+Enfin, sur le poste "direction", j’ai simulé une navigation en faisant : 
+"ping www.google.com " Le ping échoue, ce qui confirme le problème de connexion.
+
+
+
+
+
 2. Collecte des symptômes
 Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
 
