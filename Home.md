@@ -1,7 +1,8 @@
 # Troubleshooting  DNS
-Auteur(s) : Oumou Fofana
+[Auteur(s) : Oumou Fofana
 Date : 25 novembre 2025
-Usage des IAGs :aucune
+Usage des IAGs :aucune]
+
 
 
 1. Bug Report
