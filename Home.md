@@ -1,7 +1,7 @@
 # Troubleshooting  DNS
 Auteur(s) : Oumou Fofana
 
-Date : 25 novembre 2025
+Date : 27 novembre 2025
 
 Usage des IAGs : Aucun
 
@@ -24,7 +24,8 @@ Enfin, sur le poste "direction", j’ai simulé une navigation en faisant :
 
 # 2. Collecte des symptômes
 
-* Vérification de l’adressage IP :
+1. Vérification de l’adressage IP :
+
 Outil utilisé : "ip a" sur la machine direction.
 
 Objectif : vérifier si le poste a reçu une adresse IP valide du DHCP.
@@ -36,11 +37,13 @@ Résultat obtenu :
 L’adresse IP est correctement attribuée (capture à insérer).
 Le poste client possède bien une configuration IP valide. Le problème ne vient donc pas de l’adressage.
 
-* Vérification de la connectivité Internet
+2. Vérification de la connectivité Internet:
+
 Outil utilisé :"ping" sur la machine direction
+
 Tests effectués :ping 8.8.8.8 et ping www.google.com
 
-- ping 8.8.8.8
+*  ping 8.8.8.8
 
 Résultat attendu :
 Réception de réponses ICMP Echo Reply ,la machine doit atteindre Internet.
@@ -49,7 +52,7 @@ Résultat obtenu :
 Le ping vers 8.8.8.8 fonctionne correctement donc la connectivité IP vers Internet est opérationnelle.
 <img width="975" height="191" alt="Capture d&#39;écran 2025-11-24 185424" src="https://github.com/user-attachments/assets/762bd06c-edaf-45f0-b6bc-b659bc475650" />
 
-- ping www.google.com
+* ping www.google.com
 
 Résultat attendu :
 La résolution de nom doit fonctionner, suivie de réponses ICMP.
@@ -59,23 +62,30 @@ Le ping échoue : le nom de domaine ne peut pas être résolu.
 <img width="1011" height="171" alt="Capture d&#39;écran 2025-11-24 185529" src="https://github.com/user-attachments/assets/2d13515f-da77-4166-8a80-a62bc89e3eda" />
 Le problème n’est pas la connectivité, mais bien la résolution DNS.
 
-* Vérification du fonctionnement du résolveur DNS
+3. Vérification du fonctionnement du résolveur DNS
+
 Outil utilisé : dig
+
 Machine : poste direction "dig @192.168.0.2 www.google.com"
 
 Résultat attendu :
+
 Le résolveur DNS doit retourner une réponse valide avec une adresse IP pour [www.google.com]
 
 Résultat obtenu : Warning: recursion requested but not available. Le résolveur ne répond pas aux requêtes récursives.
 
-* Observation réseau
+3.  Observation réseau
+
 Outil utilisé : Wireshark pour analyser le trafic DNS et ICMP sortant.
+
 Résultat attendu :
 Paquets DNS partant vers 192.168.0.2 et des réponses revenant
 
 Résultat obtenu :
-Paquets DNS envoyés, mais aucune réponse DNS reçue
-<img width="1920" height="1080" alt="Capture d&#39;écran 2025-11-24 183802" src="https://github.com/user-attachments/assets/db3e681f-31c7-4c79-9ba4-c9590dd8da29" />
+Paquets DNS envoyés, mais aucune réponse DNS reçue.
+
+<img width="1867" height="741" alt="image" src="https://github.com/user-attachments/assets/2b0c0c77-0cff-4844-be3b-249663cebbff" />
+
 Le résolveur DNS reçoit les requêtes mais ne renvoie rien (pas de récursion).
 
 3. Identification et description du problème
