@@ -21,9 +21,9 @@ Sur le résolveur DNS, j’ai exécuté : named -g
 
 Enfin, sur le poste "direction", j’ai simulé une navigation en faisant : 
 "ping www.google.com " Le ping a échoué, ce qui confirme le problème de connexion.
-![
+
 <img width="1011" height="171" alt="Capture d&#39;écran 2025-11-24 185529" src="https://github.com/user-attachments/assets/2d13515f-da77-4166-8a80-a62bc89e3eda" />
-](url)
+
 
 
 
