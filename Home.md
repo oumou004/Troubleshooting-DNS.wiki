@@ -22,37 +22,61 @@ Sur le résolveur DNS, j’ai exécuté : named -g
 Enfin, sur le poste "direction", j’ai simulé une navigation en faisant : 
 "ping www.google.com " Le ping a échoué, ce qui confirme le problème de connexion.
 
+# 2. Collecte des symptômes
+
+* Vérification de l’adressage IP :
+Outil utilisé : "ip a" sur la machine direction.
+
+Objectif : vérifier si le poste a reçu une adresse IP valide du DHCP.
+
+Résultat attendu :
+Le poste doit posséder une adresse du réseau interne.
+
+Résultat obtenu :
+L’adresse IP est correctement attribuée (capture à insérer).
+Le poste client possède bien une configuration IP valide. Le problème ne vient donc pas de l’adressage.
+
+* Vérification de la connectivité Internet
+Outil utilisé :"ping" sur la machine direction
+Tests effectués :ping 8.8.8.8 et ping www.google.com
+
+- ping 8.8.8.8
+
+Résultat attendu :
+Réception de réponses ICMP Echo Reply ,la machine doit atteindre Internet.
+
+Résultat obtenu :
+Le ping vers 8.8.8.8 fonctionne correctement donc la connectivité IP vers Internet est opérationnelle.
+<img width="975" height="191" alt="Capture d&#39;écran 2025-11-24 185424" src="https://github.com/user-attachments/assets/762bd06c-edaf-45f0-b6bc-b659bc475650" />
+
+- ping www.google.com
+
+Résultat attendu :
+La résolution de nom doit fonctionner, suivie de réponses ICMP.
+
+Résultat obtenu :
+Le ping échoue : le nom de domaine ne peut pas être résolu.
 <img width="1011" height="171" alt="Capture d&#39;écran 2025-11-24 185529" src="https://github.com/user-attachments/assets/2d13515f-da77-4166-8a80-a62bc89e3eda" />
+Le problème n’est pas la connectivité, mais bien la résolution DNS.
 
+* Vérification du fonctionnement du résolveur DNS
+Outil utilisé : dig
+Machine : poste direction "dig @192.168.0.2 www.google.com"
 
+Résultat attendu :
+Le résolveur DNS doit retourner une réponse valide avec une adresse IP pour [www.google.com]
 
+Résultat obtenu : Warning: recursion requested but not available. Le résolveur ne répond pas aux requêtes récursives.
 
+* Observation réseau
+Outil utilisé : Wireshark pour analyser le trafic DNS et ICMP sortant.
+Résultat attendu :
+Paquets DNS partant vers 192.168.0.2 et des réponses revenant
 
-2. Collecte des symptômes
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
-
-Dans ce rapport, pour chaque outil utilisé :
-
-Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
-
-Wireshark,
-netstat,
-les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
-
-ping,
-traceroute,
-ip a,
-dig/nslookup,
-affichage de fichiers systèmes,
-nmap, ...
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
+Résultat obtenu :
+Paquets DNS envoyés, mais aucune réponse DNS reçue
+<img width="1920" height="1080" alt="Capture d&#39;écran 2025-11-24 183802" src="https://github.com/user-attachments/assets/db3e681f-31c7-4c79-9ba4-c9590dd8da29" />
+Le résolveur DNS reçoit les requêtes mais ne renvoie rien (pas de récursion).
 
 3. Identification et description du problème
 Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
@@ -73,3 +97,4 @@ Validez votre résolution :
 donnez les commandes à utiliser pour prouver que le bug est résolu.
 montrer une preuve (screenshot) que c'est bien le cas
 ]
+* 
