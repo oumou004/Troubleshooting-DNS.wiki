@@ -68,9 +68,7 @@ Outil utilisé : dig
 
 Machine : poste direction "dig @192.168.0.2 www.google.com"
 
-Résultat attendu :
-
-Le résolveur DNS doit retourner une réponse valide avec une adresse IP pour [www.google.com]
+Résultat attendu : Le résolveur DNS doit retourner une réponse valide avec une adresse IP pour [www.google.com]
 
 Résultat obtenu : Warning: recursion requested but not available. Le résolveur ne répond pas aux requêtes récursives.
 
