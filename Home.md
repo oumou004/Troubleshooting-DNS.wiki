@@ -104,7 +104,8 @@ Pour corriger le problème, il faut modifier la ligne fautive en remplaçant l'a
 
 Pour vérifier le bon fonctionnement on va reproduire le ping qui révélait le problème:
 
-<img width="905" height="673" alt="image" src="https://github.com/user-attachments/assets/1d49c4b3-cd19-4572-b989-64a83436dd87" />
+<img width="967" height="317" alt="Capture d&#39;écran 2025-11-24 185619" src="https://github.com/user-attachments/assets/14db7160-51f9-49ea-80be-60b21bbdc622" />
+
 
 On constate à présent que le ping fonctionne. le directeur a donc de nouveau accès à Internet et aux services internes de l’entreprise.
 
