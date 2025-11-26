@@ -86,23 +86,27 @@ Paquets DNS envoyés, mais aucune réponse DNS reçue.
 
 Le résolveur DNS reçoit les requêtes mais ne renvoie rien (pas de récursion).
 
-3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
+# 3. Identification et description du problème
+Sur base des symptômes observés et des différents tests effectués, il est à présent possible de formuler une hypothèse cohérente concernant le bug.
+Tout d’abord, les postes clients reçoivent correctement une adresse IP, ce qui montre que la configuration réseau de base fonctionne. De plus, le ping vers l’adresse 8.8.8.8 réussit, ce qui confirme que la connectivité Internet fonctionne.
+En revanche, le ping vers [www.google.com) échoue, ce qui indique que le problème se situe au niveau de la résolution DNS. Cette hypothèse est renforcée par l’exécution de la commande "dig @192.168.0.2 www.google.com", qui renvoie l’avertissement « recursion requested but not available ». Cela signifie que le résolveur ne fournit pas de réponses récursives.
+L’analyse du trafic dans Wireshark montre que les requêtes DNS quittent bien la machine, mais qu’aucune réponse DNS ne revient.
+L’ensemble de ces observations montre clairement que le serveur DNS reçoit les requêtes mais ne les traite pas en mode récursif, ce qui empêche les clients d’obtenir une réponse correcte.
 
-Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-Exemple fictif et non technique :
+En consultant le fichier de configuration /etc/bind/named.conf, on trouve ceci (capture à inserer)
 
-Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-Hypothèse : mon fils a mangé le chocolat.
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident.
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
-4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
+Le allow-recursion indique une mauvaise adresse de réseau qui est(192.168.1.0) au lieu du
+réseau de l’entreprise "192.168.0.0".
+L’anomalie est donc confirmée au niveau du serveur DNS.
 
-Expliquez les changements effectués pour rétablir l'état attendu du système.
-Validez votre résolution :
-donnez les commandes à utiliser pour prouver que le bug est résolu.
-montrer une preuve (screenshot) que c'est bien le cas
-]
-* 
+# 4. Proposition de solution
+Pour corriger le problème, il faut modifier la ligne fautive en remplaçant l'adresse IP 192.168.1.0 par la bonne (192.168.0.0). Après cette modification, il faut redémarrer le service DNS puis effectuer des tests afin de vérifier que tout fonctionne à nouveau normalement.
+
+Pour vérifier le bon fonctionnement on va reproduire le ping qui révélait le problème:
+
+<img width="905" height="673" alt="image" src="https://github.com/user-attachments/assets/1d49c4b3-cd19-4572-b989-64a83436dd87" />
+
+On constate que le ping fonctionne. le directeur a donc de nouveau accès à Internet et aux services internes de l’entreprise.
+
+
+
