@@ -9,9 +9,7 @@ Usage des IAGs : Aucun
 # 1. Bug Report
 Le directeur signale des difficultés d’accès à Internet et aux services internes de l’entreprise.
 
-Description du système
-
-Le bug s’est produit sur la simulation réseau GNS3 de la situation 1 fournie.
+Description du système : Le bug s’est produit sur la simulation réseau GNS3 de la situation 1 fournie.
 
 J’ai lancé GNS3 et démarré la VM, en vérifiant qu’elle avait bien accès à Internet.
 
@@ -22,8 +20,10 @@ Sur le serveur DHCP sous Linux, j’ai exécuté la commande :dhcpd -d
 Sur le résolveur DNS, j’ai exécuté : named -g
 
 Enfin, sur le poste "direction", j’ai simulé une navigation en faisant : 
-"ping www.google.com " Le ping échoue, ce qui confirme le problème de connexion.
-
+"ping www.google.com " Le ping a échoué, ce qui confirme le problème de connexion.
+![
+<img width="1011" height="171" alt="Capture d&#39;écran 2025-11-24 185529" src="https://github.com/user-attachments/assets/2d13515f-da77-4166-8a80-a62bc89e3eda" />
+](url)
 
 
 
