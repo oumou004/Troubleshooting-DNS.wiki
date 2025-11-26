@@ -106,7 +106,7 @@ Pour vérifier le bon fonctionnement on va reproduire le ping qui révélait le 
 
 <img width="905" height="673" alt="image" src="https://github.com/user-attachments/assets/1d49c4b3-cd19-4572-b989-64a83436dd87" />
 
-On constate que le ping fonctionne. le directeur a donc de nouveau accès à Internet et aux services internes de l’entreprise.
+On constate à présent que le ping fonctionne. le directeur a donc de nouveau accès à Internet et aux services internes de l’entreprise.
 
 
 
