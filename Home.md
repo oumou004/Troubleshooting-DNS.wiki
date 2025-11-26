@@ -3,7 +3,7 @@ Auteur(s) : Oumou Fofana
 
 Date : 27 novembre 2025
 
-Usage des IAGs : Aucun
+Usage des IAGs : **Aucun**
 
 
 # 1. Bug Report
