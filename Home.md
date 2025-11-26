@@ -72,7 +72,7 @@ Résultat attendu : Le résolveur DNS doit retourner une réponse valide avec un
 
 Résultat obtenu : Warning: recursion requested but not available. Le résolveur ne répond pas aux requêtes récursives.
 
-3.  Observation réseau
+**4.  Observation réseau**
 
 Outil utilisé : Wireshark pour analyser le trafic DNS et ICMP sortant.
 
