@@ -13,7 +13,7 @@ Description du système : Le bug s’est produit sur la simulation réseau GNS3 
 
 J’ai lancé GNS3 et démarré la VM, en vérifiant qu’elle avait bien accès à Internet.
 
-J’ai démarré les deux postes clients et les deux serveurs.
+J’ai démarré les deux postes clients et les serveurs.
 
 Sur le serveur DHCP sous Linux, j’ai exécuté la commande :dhcpd -d
 
@@ -114,6 +114,8 @@ Pour vérifier le bon fonctionnement on va reproduire le **ping **qui révélait
 
 
 On constate à présent que le ping fonctionne. le directeur a donc de nouveau accès à Internet et aux services internes de l’entreprise.
+
+<img width="905" height="294" alt="Capture d&#39;écran 2025-11-24 185710" src="https://github.com/user-attachments/assets/761ae5a4-a735-4fe1-90dc-b17dd4af48d8" />
 
 
 
