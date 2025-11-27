@@ -3,8 +3,6 @@ Auteur(s) : Oumou Fofana
 
 Date : 27 novembre 2025
 
-Usage des IAGs : Aucun
-
 
 # 1. Bug Report
 Le directeur signale des difficultés d’accès à Internet et aux services internes de l’entreprise.
