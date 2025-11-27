@@ -56,7 +56,7 @@ Résultat obtenu :
 Le ping vers 8.8.8.8 fonctionne correctement donc la connectivité IP vers Internet est opérationnelle.
 <img width="975" height="191" alt="Capture d&#39;écran 2025-11-24 185424" src="https://github.com/user-attachments/assets/762bd06c-edaf-45f0-b6bc-b659bc475650" />
 
-*** ping www.google.com**
+` ping www.google.com`
 
 Résultat attendu :
 La résolution de nom doit fonctionner, suivie de réponses ICMP.
