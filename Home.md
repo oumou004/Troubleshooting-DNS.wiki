@@ -34,7 +34,11 @@ Résultat attendu :
 Le poste doit posséder une adresse du réseau interne.
 
 Résultat obtenu :
-L’adresse IP est correctement attribuée (capture à insérer).
+L’adresse IP est correctement attribuée.
+
+<img width="963" height="398" alt="Capture d&#39;écran 2025-11-27 095302" src="https://github.com/user-attachments/assets/bce3bedf-a636-4c8d-b841-e8f092266b60" />
+
+
 Le poste client possède bien une configuration IP valide. Le problème ne vient donc pas de l’adressage.
 
 **2. Vérification de la connectivité Internet:**
@@ -93,7 +97,9 @@ En revanche, le ping vers **[www.google.com)** échoue, ce qui indique que le pr
 L’analyse du trafic dans Wireshark montre que les requêtes DNS quittent bien la machine, mais qu’aucune réponse DNS ne revient.
 L’ensemble de ces observations montre clairement que le serveur DNS reçoit les requêtes mais ne les traite pas en mode récursif, ce qui empêche les clients d’obtenir une réponse correcte.
 
-En consultant le fichier de configuration** /etc/bind/named.conf**, on trouve ceci (capture à inserer)
+En consultant le fichier de configuration** /etc/bind/named.conf**, on trouve ceci
+
+<img width="1206" height="754" alt="Capture d&#39;écran 2025-11-27 094929" src="https://github.com/user-attachments/assets/eb0e0f6c-8700-4001-9307-465f4bebc05d" />
 
 Le **allow-recursion **indique une mauvaise adresse de réseau qui est(192.168.1.0) au lieu du
 réseau de l’entreprise "192.168.0.0".
