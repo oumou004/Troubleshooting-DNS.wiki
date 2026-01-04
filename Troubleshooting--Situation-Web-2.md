@@ -1,13 +1,16 @@
 # Troubleshooting Web situation 2
 
 Auteur(s) : Oumou Fofana
+
 Date : 04/01/2026
-Usage des IAGs : Oui, pour la correction d'orthographe.
+
+Usage des IAGs : Aucun
 
 # 1. Bug Report
-L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée à nouveau par le même stagiaire que précédemment. Le serveur gère toujours deux sites : le site [www.woodytoys.lab](http://www.woodytoys.lab/) et le site blog.woodytoys.lab.
+L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée à nouveau par le même stagiaire que précédemment. Le serveur gère toujours deux sites : le site www.woodytoys.lab et le site blog.woodytoys.lab.
 
-Aujourd'hui, le site http://www.woodytoys.lab/ refuse de s'afficher. Par contre, la page d'accueil est bel et bien accessible via http://www.woodytoys.lab/index.html. Le blog, quant à lui, ne semble pas touché par la même bizarrerie.
+Aujourd'hui, le site http://www.woodytoys.lab refuse de s'afficher. Par contre, la page d'accueil est bel et bien accessible via http://www.woodytoys.lab/index.html. Le blog, quant à lui, ne semble pas touché par la même bizarrerie.
+
 Description du système : Le bug s’est produit sur la simulation réseau GNS3 de la situation 2 fournie.
 
 J’ai lancé GNS3 et démarré la VM, en vérifiant qu’elle avait bien accès à Internet.
@@ -38,6 +41,7 @@ Réception de réponses ICMP Echo Reply ,la machine doit atteindre Internet.
 
 Résultat obtenu :
 Le ping vers 8.8.8.8 fonctionne correctement donc la connectivité IP vers Internet est opérationnelle.
+
 <img width="975" height="191" alt="Capture d&#39;écran 2025-11-24 185424" src="https://github.com/user-attachments/assets/762bd06c-edaf-45f0-b6bc-b659bc475650" />
 
 ` Commande : ping www.woodytoys.lab`
@@ -47,58 +51,85 @@ La résolution de nom doit fonctionner, suivie de réponses ICMP.
 
 Résultat obtenu :
 
-(
 <img width="874" height="254" alt="Capture d&#39;écran 2025-12-15 135127" src="https://github.com/user-attachments/assets/5f0a2a8b-0f18-42d4-85ab-a63d76421e61" />
-)
 
-**3. Vérification du fonctionnement du résolveur DNS**
+ Les réponses ICMP sont bien reçues depuis l’adresse IP du serveur web.
 
-Outil utilisé : dig
+` 2- netstat -nltp`
 
-Machine : poste direction "dig @192.168.0.2 www.google.com"
+Machine : serveur web www
 
-Résultat attendu : Le résolveur DNS doit retourner une réponse valide avec une adresse IP pour [www.google.com]
+Résultat attendu : Apache écoute sur le port 80
 
-Résultat obtenu : Warning: recursion requested but not available. Le résolveur ne répond pas aux requêtes récursives.
+Résultat obtenu :
+<img width="834" height="148" alt="Capture d&#39;écran 2025-12-15 140027" src="https://github.com/user-attachments/assets/1d7a12e0-6486-4d5c-b043-70d015c83f5c" />
+Apache écoute bien sur le port 80 
+
+**3. Vérification du fonctionnement des sites**
+
+Outil utilisé : "links"
+
+Machine : poste direction 
+
+Résultat attendu : accès aux sites via HTTP.
+
+commande: `links http://www.woodytoys.lab ` 
+<img width="939" height="253" alt="image" src="https://github.com/user-attachments/assets/f1c27d20-1a02-4efe-b835-c5ff3bed8a34" />
+
+commande: `links  http://blog.woodytoys.lab`
+
+<img width="920" height="255" alt="Capture d&#39;écran 2025-12-15 134220" src="https://github.com/user-attachments/assets/d6ad582b-b8fb-4471-9f27-86082fb170de" />
+
+commande: `links http://www.woodytoys.lab/index.html ` 
+
+
+<img width="836" height="204" alt="Capture d&#39;écran 2025-12-15 142701" src="https://github.com/user-attachments/assets/9a3f9128-02ad-4e9b-98ce-e846ae3c6652" />
+
+ Résultat obtenu : le site http://www.woodytoys.lab refuse de s'afficher. Par contre, la page d'accueil "http://www.woodytoys.lab/index.html" est bien accessible et le site http://blog.woodytoys.lab s'affiche aussi.
 
 **4.  Observation réseau**
 
-Outil utilisé : Wireshark pour analyser le trafic DNS et ICMP sortant.
+Outil utilisé : Wireshark pour analyser le trafic .
 
-Résultat attendu :
-Paquets DNS partant vers 192.168.0.2 et des réponses revenant
+Toutes les requêtes HTTP (Links, auditeurs.labs, blog…) se font sur le port 80.
 
-Résultat obtenu :
-Paquets DNS envoyés, mais aucune réponse DNS reçue.
+<img width="1117" height="332" alt="Capture d&#39;écran 2025-12-15 142013" src="https://github.com/user-attachments/assets/1d67a78a-d498-4d13-9a26-0435f53d99c2" />
 
-<img width="1867" height="741" alt="image" src="https://github.com/user-attachments/assets/2b0c0c77-0cff-4844-be3b-249663cebbff" />
 
-Le résolveur DNS reçoit les requêtes mais ne renvoie rien (pas de récursion).
 
 # 3. Identification et description du problème
 Sur base des symptômes observés et des différents tests effectués, il est à présent possible de formuler une hypothèse cohérente concernant le bug.
-Tout d’abord, les postes clients reçoivent correctement une adresse IP, ce qui montre que la configuration réseau de base fonctionne. De plus, le ping vers l’adresse **8.8.8.8** réussit, ce qui confirme que la connectivité Internet fonctionne.
-En revanche, le ping vers **[www.google.com)** échoue, ce qui indique que le problème se situe au niveau de la résolution DNS. Cette hypothèse est renforcée par l’exécution de la commande "dig @192.168.0.2 www.google.com", qui renvoie l’avertissement « **recursion requested but not available **». Cela signifie que le résolveur ne fournit pas de réponses récursives.
-L’analyse du trafic dans Wireshark montre que les requêtes DNS quittent bien la machine, mais qu’aucune réponse DNS ne revient.
-L’ensemble de ces observations montre clairement que le serveur DNS reçoit les requêtes mais ne les traite pas en mode récursif, ce qui empêche les clients d’obtenir une réponse correcte.
 
-En consultant le fichier de configuration** /etc/bind/named.conf**, on trouve ceci
+Tout d’abord, le ping vers l’adresse **8.8.8.8** réussit, ce qui confirme que la connectivité Internet fonctionne.
+L’analyse des différents outils de diagnostic montre que :
 
-<img width="1206" height="754" alt="Capture d&#39;écran 2025-11-27 094929" src="https://github.com/user-attachments/assets/eb0e0f6c-8700-4001-9307-465f4bebc05d" />
 
-Le **allow-recursion **indique une mauvaise adresse de réseau qui est(192.168.1.0) au lieu du
-réseau de l’entreprise "192.168.0.0".
-L’anomalie est donc confirmée au niveau du serveur DNS.
+Apache est démarré correctement et écoute sur le port 80.
+Les requêtes HTTP arrivent bien sur le serveur et sont traitées sans erreur.
+Le fichier index.html du site [www.woodytoys.lab](http://www.woodytoys.lab/) existe et est accessible .
+
+Le site blog.woodytoys.lab fonctionne normalement.
+
+En revanche, le ping vers **www.woodytoys.lab** échoue, ce qui indique que le problème se situe au niveau de l’URL racine pour ce site.
+En consultant le fichier de configuration** /etc/apache2/sites-available/www-woodytoys-lab.conf**, on trouve ceci
+
+<img width="924" height="632" alt="Capture d&#39;écran 2025-12-15 150644" src="https://github.com/user-attachments/assets/69ce5bca-3708-4bb0-8cee-22a0883f5e03" />
+
+Le **DirectoryIndex **indique un mauvais nom qui est "home.html" au lieu de "index.html".
+Le problème est donc dû à une mauvaise configuration du VirtualHost [www.woodytoys.lab](http://www.woodytoys.lab/) du fichier d’index.
+
 
 # 4. Proposition de solution
-Pour corriger le problème, il faut modifier la ligne fautive en remplaçant l'adresse IP 192.168.1.0 par la bonne (192.168.0.0). Après cette modification, il faut redémarrer le service DNS puis effectuer des tests afin de vérifier que tout fonctionne à nouveau normalement.
+Pour corriger le problème, il faut modifier la ligne fautive en remplaçant le "DirectoryIndex" par index.html. Après cette modification, il faut redémarrer les services puis effectuer des tests afin de vérifier que tout fonctionne à nouveau normalement.
+
+<img width="889" height="605" alt="Capture d&#39;écran 2025-12-15 150705" src="https://github.com/user-attachments/assets/f1efb7ce-a317-47bc-9ca0-4e80529010cd" />
+
 
 Pour vérifier le bon fonctionnement on va reproduire le **ping **qui révélait le problème:
 
-<img width="967" height="317" alt="Capture d&#39;écran 2025-11-24 185619" src="https://github.com/user-attachments/assets/14db7160-51f9-49ea-80be-60b21bbdc622" />
+<img width="809" height="269" alt="Capture d&#39;écran 2025-12-15 151207" src="https://github.com/user-attachments/assets/459a51e6-a8c4-4e99-a995-dceb40ea99c3" />
 
-
-On constate à présent que le ping fonctionne. le directeur a donc de nouveau accès à Internet et aux services internes de l’entreprise.
+On constate à présent que le ping fonctionne.
 
 <img width="905" height="294" alt="Capture d&#39;écran 2025-11-24 185710" src="https://github.com/user-attachments/assets/761ae5a4-a735-4fe1-90dc-b17dd4af48d8" />
 
