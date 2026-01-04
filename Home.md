@@ -1,8 +1,9 @@
-# Troubleshooting  DNS
+# Troubleshooting  DNS situation 1
 Auteur(s) : Oumou Fofana
 
-Date : 27 novembre 2025
+Date : 27 novembre 2025  [l'initial](https://github.com/oumou004/Troubleshooting-DNS/wiki)
 
+Usage des IAGs :pour la correction des fautes d'orthographe.
 
 # 1. Bug Report
 Le directeur signale des difficultés d’accès à Internet et aux services internes de l’entreprise.
