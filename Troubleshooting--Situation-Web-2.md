@@ -74,7 +74,8 @@ Machine : poste direction
 Résultat attendu : accès aux sites via HTTP.
 
 commande: `links http://www.woodytoys.lab ` 
-<img width="939" height="253" alt="image" src="https://github.com/user-attachments/assets/f1c27d20-1a02-4efe-b835-c5ff3bed8a34" />
+
+<img width="840" height="187" alt="Capture d&#39;écran 2025-12-15 151248" src="https://github.com/user-attachments/assets/3a87a05f-4df9-49ee-b3b5-dd49d3fb89fd" />
 
 commande: `links  http://blog.woodytoys.lab`
 
@@ -101,12 +102,10 @@ Toutes les requêtes HTTP (Links, auditeurs.labs, blog…) se font sur le port 8
 Sur base des symptômes observés et des différents tests effectués, il est à présent possible de formuler une hypothèse cohérente concernant le bug.
 
 Tout d’abord, le ping vers l’adresse **8.8.8.8** réussit, ce qui confirme que la connectivité Internet fonctionne.
-L’analyse des différents outils de diagnostic montre que :
-
-
+L’analyse des différents outils de diagnostic montre que : 
 Apache est démarré correctement et écoute sur le port 80.
 Les requêtes HTTP arrivent bien sur le serveur et sont traitées sans erreur.
-Le fichier index.html du site [www.woodytoys.lab](http://www.woodytoys.lab/) existe et est accessible .
+Le fichier index.html du site [www.woodytoys.lab](http://www.woodytoys.lab/) est accessible .
 
 Le site blog.woodytoys.lab fonctionne normalement.
 
@@ -124,14 +123,11 @@ Pour corriger le problème, il faut modifier la ligne fautive en remplaçant le 
 
 <img width="889" height="605" alt="Capture d&#39;écran 2025-12-15 150705" src="https://github.com/user-attachments/assets/f1efb7ce-a317-47bc-9ca0-4e80529010cd" />
 
-
-Pour vérifier le bon fonctionnement on va reproduire le **ping **qui révélait le problème:
+Pour vérifier le bon fonctionnement on va reproduire la commande qui révélait le problème:
 
 <img width="809" height="269" alt="Capture d&#39;écran 2025-12-15 151207" src="https://github.com/user-attachments/assets/459a51e6-a8c4-4e99-a995-dceb40ea99c3" />
 
-On constate à présent que le ping fonctionne.
-
-<img width="905" height="294" alt="Capture d&#39;écran 2025-11-24 185710" src="https://github.com/user-attachments/assets/761ae5a4-a735-4fe1-90dc-b17dd4af48d8" />
+On constate à présent que le site fonctionne.
 
 
 
