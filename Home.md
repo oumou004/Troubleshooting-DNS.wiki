@@ -1,7 +1,7 @@
 # Troubleshooting  DNS situation 1
 Auteur(s) : Oumou Fofana
 
-Date : 27 novembre 2025  [l'initial](https://github.com/oumou004/Troubleshooting-DNS/wiki)
+Date : 27 novembre 2025  
 
 Usage des IAGs :pour la correction des fautes d'orthographe.
 
