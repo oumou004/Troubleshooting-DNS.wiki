@@ -3,7 +3,7 @@ Auteur(s) : Oumou Fofana
 
 Date : 27 novembre 2025  
 
-Usage des IAGs :pour la correction des fautes d'orthographe.
+Usage des IAGs :pour la correction des fautes d'orthographe. ( ajouter après correction par les autres)
 
 # 1. Bug Report
 Le directeur signale des difficultés d’accès à Internet et aux services internes de l’entreprise.
