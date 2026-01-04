@@ -1,5 +1,5 @@
-Auteur(s) : Jeremie Nsenda
-Date : 29/12/2025
-Usage des IAGs : Oui uniquement pour la correction d'orthographe.
+Auteur(s) : OUMOU FOFANA
+Date : 04/01/2026
+Usage des IAGs : Oui pour la correction d'orthographe.
 
 1. Bug Report
